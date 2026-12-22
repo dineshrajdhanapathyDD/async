@@ -62,7 +62,7 @@ describe('auto', () => {
             };
         }
 
-        async.auto({
+        void async.auto({
             task1: ['task2', makeCallback('task1')],
             task2: makeCallback('task2'),
             task3: ['task2', makeCallback('task3')],
