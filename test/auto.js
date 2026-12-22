@@ -452,7 +452,7 @@ describe('auto', () => {
 
     // Issue 1358 on github: https://github.com/caolan/async/issues/1358
     it('should report errors when a task name is an array method', (done) => {
-        async.auto({
+        void async.auto({
             'one' (next) {
                 next('Something bad happened here');
             },
