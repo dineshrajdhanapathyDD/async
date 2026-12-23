@@ -228,7 +228,7 @@ describe('autoInject', () => {
     it('should not be subject to ReDoS', () => {
         // This test will timeout if the bug is present.
         var someComments = 'text/*'.repeat(1000000)
-        expect(() => async.autoInject({
+        expect(() => void async.autoInject({
             someComments,
             a () {}
         })).to.throw()
