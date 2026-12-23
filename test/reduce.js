@@ -63,7 +63,7 @@ describe('reduce', () => {
     it('reduceRight', (done) => {
         var call_order = [];
         var arr = [1,2,3];
-        async.reduceRight(arr, 0, (a, x, callback) => {
+        void async.reduceRight(arr, 0, (a, x, callback) => {
             call_order.push(x);
             callback(null, a + x);
         }, (err, result) => {
