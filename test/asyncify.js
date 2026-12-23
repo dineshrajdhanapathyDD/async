@@ -76,10 +76,10 @@ describe('asyncify', () => {
     })
 
     describe('promisified', () => {
-        function promisifiedTests(Promise) {
+        function promisifiedTests(PromiseImpl) {
             it('resolve', (done) => {
                 var promisified = function(argument) {
-                    return new Promise(((resolve) => {
+                    return new PromiseImpl(((resolve) => {
                         setTimeout(() => {
                             resolve(argument + " resolved");
                         }, 15);
@@ -96,7 +96,7 @@ describe('asyncify', () => {
 
             it('reject', (done) => {
                 var promisified = function(argument) {
-                    return new Promise(((resolve, reject) => {
+                    return new PromiseImpl(((resolve, reject) => {
                         reject(argument + " rejected");
                     }));
                 };
@@ -109,7 +109,7 @@ describe('asyncify', () => {
 
             it('reject without reason', (done) => {
                 var promisified = function() {
-                    return new Promise(((resolve, reject) => {
+                    return new PromiseImpl(((resolve, reject) => {
                         reject();
                     }));
                 };
@@ -124,7 +124,7 @@ describe('asyncify', () => {
                 expectUncaughtException();
 
                 var promisified = function(argument) {
-                    return new Promise(((resolve) => {
+                    return new PromiseImpl(((resolve) => {
                         resolve(argument + " resolved");
                     }));
                 };
@@ -156,7 +156,7 @@ describe('asyncify', () => {
                 }
 
                 async.asyncify(() => {
-                    return Promise.reject(new Error('rejection'));
+                    return PromiseImpl.reject(new Error('rejection'));
                 })(callback);
             });
         }
