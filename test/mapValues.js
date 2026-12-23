@@ -64,7 +64,7 @@ describe('mapValues', () => {
         it('prototype pollution', (done) => {
             var input = JSON.parse('{"a": 1, "b": 2, "__proto__": { "exploit": true }}');
 
-            async.mapValues(input, (val, key, next) => {
+            void async.mapValues(input, (val, key, next) => {
                 next(null, val)
             }, (err, result) => {
                 expect(result.exploit).to.equal(undefined)
