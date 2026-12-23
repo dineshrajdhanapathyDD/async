@@ -150,7 +150,7 @@ describe('autoInject', () => {
     });
 
     it('should work with complicated functions', done => {
-        async.autoInject({
+        void async.autoInject({
             one: (cb) => cb(null, 1),
             two: (cb) => cb(null, 2),
             three: (cb) => cb(null, 3),
