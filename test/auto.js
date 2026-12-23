@@ -471,7 +471,7 @@ describe('auto', () => {
     });
 
     it('should report errors when a task name is an obj prototype method', (done) => {
-        async.auto({
+        void async.auto({
             'one' (next) {
                 next('Something bad happened here');
             },
