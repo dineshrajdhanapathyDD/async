@@ -6,7 +6,7 @@ describe('until', () => {
     it('until', (done) => {
         var call_order = [];
         var count = 0;
-        async.until(
+        void async.until(
             (cb) => {
                 expect(cb).to.be.a('function');
                 call_order.push(['test', count]);
