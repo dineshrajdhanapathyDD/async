@@ -56,7 +56,7 @@ describe("eachOf", () => {
         }
 
         async.forEachOf(obj, (value, key, callback) => {
-            var index = parseInt(key.slice(1), 10);
+            var index = Number.parseInt(key.slice(1), 10);
             args[2 * index] = key;
             args[2 * index + 1] = value;
             callback();
@@ -176,7 +176,7 @@ describe("eachOf", () => {
         }
 
         async.forEachOfSeries(obj, (value, key, callback) => {
-            var index = parseInt(key.slice(1), 10);
+            var index = Number.parseInt(key.slice(1), 10);
             args[2 * index] = key;
             args[2 * index + 1] = value;
             callback();
