@@ -4,7 +4,7 @@ var {expect} = require('chai');
 describe('transform', () => {
 
     it('transform implictly determines memo if not provided', (done) => {
-        async.transform([1,2,3], (memo, x, v, callback) => {
+        void async.transform([1,2,3], (memo, x, v, callback) => {
             memo.push(x + 1);
             callback();
         }, (err, result) => {
