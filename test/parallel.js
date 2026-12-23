@@ -341,7 +341,7 @@ describe('parallel', () => {
             }
         ];
 
-        async.parallel(async.reflectAll(tasks), (err, results) => {
+        void async.parallel(async.reflectAll(tasks), (err, results) => {
             expect(results).to.eql([
                 { error: 'one', value: 1 },
                 { error: 'two' },
