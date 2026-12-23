@@ -24,7 +24,7 @@ describe('timeout', () => {
     });
 
     it('timeout with series', (done) => {
-        async.series([
+        void async.series([
             async.timeout((callback) => {
                 setTimeout(() => {
                     callback(null, 'I didn\'t time out');
