@@ -61,7 +61,7 @@ describe('retryable', () => {
         var fooResults;
         var retryResults;
 
-        async.auto({
+        void async.auto({
             dep: async.constant('dep'),
             foo: ['dep', function(results, callback){
                 fooResults = results;
