@@ -16,7 +16,7 @@ describe('times', () => {
 
     it('times 3', (done) => {
         var args = [];
-        async.times(3, (n, callback) => {
+        void async.times(3, (n, callback) => {
             setTimeout(() => {
                 args.push(n);
                 callback();
