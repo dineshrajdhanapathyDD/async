@@ -15,7 +15,7 @@ describe('groupBy', function() {
     context('groupBy', () => {
         it('basics', function(done) {
             var callOrder = [];
-            async.groupBy([1, 3, 2], groupByIteratee.bind(this, callOrder), (err, result) => {
+            void async.groupBy([1, 3, 2], groupByIteratee.bind(this, callOrder), (err, result) => {
                 expect(err).to.eql(null);
                 expect(callOrder).to.eql([1, 2, 3]);
                 expect(result).to.eql({2: [1], 3: [2], 4: [3]});
