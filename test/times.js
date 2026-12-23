@@ -68,7 +68,7 @@ describe('times', () => {
 
     it('timesSeries', (done) => {
         var call_order = [];
-        async.timesSeries(5, (n, callback) => {
+        void async.timesSeries(5, (n, callback) => {
             setTimeout(() => {
                 call_order.push(n);
                 callback(null, n);
